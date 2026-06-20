@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>InstaHeadshots Headshot Goal Tracker</title>
+<style>
+:root{
+--bg:#0f172a;
+--card:#1e293b;
+--line:#334155;
+--text:#f8fafc;
+--muted:#94a3b8;
+--accent:#38bdf8;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:24px;
+}
+.card{
+max-width:500px;
+width:100%;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:16px;
+padding:24px;
+margin-top:20px;
+}
+h1{text-align:center}
+p{text-align:center;color:var(--muted)}
+.stats{
+display:flex;
+gap:10px;
+margin:20px 0;
+}
+.box{
+flex:1;
+padding:15px;
+background:#111c31;
+border-radius:12px;
+text-align:center;
+}
+.value{
+font-size:28px;
+font-weight:bold;
+}
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+margin-top:10px;
+}
+.primary{
+background:#16a34a;
+color:white;
+}
+.cta{
+display:block;
+text-align:center;
+text-decoration:none;
+background:var(--accent);
+color:#000;
+padding:14px;
+border-radius:10px;
+font-weight:bold;
+margin-top:20px;
+}
+footer{
+margin-top:20px;
+font-size:12px;
+color:var(--muted);
+text-align:center;
+}
+</style>
+</head>
+<body>
+
+<h1>📸 InstaHeadshots Profile Upgrade Tracker</h1>
+<p>Track how many profile updates you've completed using professional AI headshots.</p>
+
+<div class="card">
+<div class="stats">
+<div class="box">
+<div>Profile Updates</div>
+<div class="value" id="updates">0</div>
+</div>
+<div class="box">
+<div>Career Score</div>
+<div class="value" id="score">0</div>
+</div>
+</div>
+
+<button class="primary" onclick="addUpdate()">Upload New Headshot</button>
+
+<button onclick="resetData()">Reset Progress</button>
+</div>
+
+<a class="cta" href="https://instaheadshots.com/?via=affinco" target="_blank" rel="noopener sponsored">
+🎁 Get 10% OFF With AFFINCO10
+</a>
+
+<footer>
+Affiliate disclosure: We may earn a commission if you purchase through our link.
+Not affiliated with or endorsed by InstaHeadshots.
+</footer>
+
+<script>
+let updates=parseInt(localStorage.getItem('updates')||0);
+let score=parseInt(localStorage.getItem('score')||0);
+
+function render(){
+document.getElementById('updates').textContent=updates;
+document.getElementById('score').textContent=score;
+}
+
+function addUpdate(){
+updates++;
+score+=10;
+localStorage.setItem('updates',updates);
+localStorage.setItem('score',score);
+render();
+}
+
+function resetData(){
+localStorage.clear();
+updates=0;
+score=0;
+render();
+}
+
+render();
+</script>
+
+</body>
+</html>
